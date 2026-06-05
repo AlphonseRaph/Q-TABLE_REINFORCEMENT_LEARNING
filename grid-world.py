@@ -60,5 +60,62 @@ for i in range(10000): # episodes
         # update state
         state = next_state
 
-print(q_table)
+# ============================================================
+#  RESULTS
+# ============================================================
+arrows = {0: '↑', 1: '↓', 2: '←', 3: '→'}
+best_actions = np.argmax(q_table, axis=1)
+
+print("=" * 50)
+print("   Q-LEARNING GRIDWORLD — TRAINED AGENT RESULTS")
+print("=" * 50)
+
+print("""
+ENVIRONMENT:
+  A 4x4 grid with two exits at corners [0] and [15].
+  The agent starts at a random inner cell each episode.
+  Every step costs -1 reward, so the agent must find
+  the shortest path to either exit.
+""")
+
+print("LEARNED POLICY (arrows show best action per cell):")
+print()
+for row in range(4):
+    row_str = ""
+    for col in range(4):
+        s = row * 4 + col
+        if s == 0:
+            row_str += "[ G ] "
+        elif s == 15:
+            row_str += "[ G ] "
+        else:
+            row_str += f"[ {arrows[best_actions[s]]} ] "
+    print("  " + row_str)
+
+print()
+print("  G = Exit/Goal")
+print("  ↑ ↓ ← → = Best action learned by agent")
+
+print()
+print("EXPECTED STEPS TO EXIT (from Q-table):")
+print()
+for row in range(4):
+    row_str = ""
+    for col in range(4):
+        s = row * 4 + col
+        if s == 0 or s == 15:
+            row_str += "[EXIT] "
+        else:
+            best_q = np.max(q_table[s])
+            steps = abs(round(best_q))
+            row_str += f"[ {steps:2d} ] "
+    print("  " + row_str)
+
+print()
+print(f"TRAINING SUMMARY:")
+print(f"  Episodes         : 10,000")
+print(f"  Learning rate    : {learning_rate}")
+print(f"  Discount factor  : {discount_factor}")
+print(f"  Final ε (explore): {exploration_rate:.4f}")
+print("=" * 50)
 
